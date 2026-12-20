@@ -1,57 +1,52 @@
-# GRAPH/WAR
+# GRAPHWAR
 
-A modern, browser-based remake of [Graphwar](https://github.com/catabriga/graphwar): turn-based mathematical artillery with a Go backend and a dependency-free Canvas frontend.
+A browser remake of [Graphwar](https://github.com/catabriga/graphwar), with a Go backend and a dependency-free Canvas frontend.
 
-![GRAPH/WAR battlefield](docs/game.png)
+![Graphwar battlefield](docs/game.png)
 
-## Play
+## The game
 
-- **Quick match:** you and three server-controlled bots.
-- **Private rooms:** share a six-character room code, add bots, and play with up to eight players.
-- **Three modes:** classic functions, first-order ODEs, and second-order ODEs with launch angle.
-- **Real artillery:** server-side expression parsing, RK4 integration, swept collision detection, destructible terrain, persistent craters and shot trails.
-- **Live updates:** Server-Sent Events with polling fallback; responsive desktop/mobile UI and WebAudio effects.
+- **One classic mode:** `y = f(x)`, translated through the active soldier and mirrored for the right-hand team.
+- **One touch, one elimination:** shots stop at the first soldier touched. No health bars or splash damage.
+- **Cinematic hits:** the camera zooms toward the impact and the explosion plays in slow motion.
+- **Original battlefield:** Cartesian plane, simple soldiers and randomly generated black circular obstacles.
+- **Quick matches:** two soldiers per player, you and three server-controlled bots.
+- **Private rooms:** up to eight players, with bots if needed. Live updates over Server-Sent Events.
+- **Server-authoritative:** safe expression parsing, trajectory calculation and collision detection in Go.
 
-## Run locally
+## Run
 
-Requires Go 1.22+ and no other dependencies.
+Requires Go 1.22+, with no external Go or JavaScript dependencies.
 
 ```sh
-go test ./...
 go run ./cmd/server
 ```
 
-Open <http://localhost:8080>. Set `PORT` to use another port.
-
-## Docker
+Open http://localhost:8080. Set `PORT` to change the listening port.
 
 ```sh
+go test ./...
 docker build -t graphwar-web .
 docker run --rm -p 8080:8080 graphwar-web
 ```
 
-## Function syntax
+## Controls
 
-Enter only the right-hand side, for example `sin(x/4)*3` or `-(x^2)/40+8`.
+Enter a function such as `sin(x/4)*3`, `0.08*x^2` or `sqrt(abs(x))`. **Preview** shows the translated trajectory; **Fire** shoots it. The marked soldier is the active one. A shot stops on terrain, a soldier, or the edge of the plane.
 
-- Operators: `+ - * / ^`, parentheses, and implicit multiplication (`2x`).
-- Functions: `sin cos tan asin acos atan sqrt abs ln log exp floor ceil min max`.
-- Constants: `pi`, `e`.
-- Variables: `x` in function mode; `x, y` in `y' = f(x,y)`; `x, y, v` in `y'' = f(x,y,v)` where `v = y'`.
+Supported operations: `+ - * / ^`, parentheses, implicit multiplication, `x`, `pi`, `e`, and `sin cos tan asin acos atan sqrt abs ln log exp floor ceil min max`.
 
-The backend never evaluates source code: expressions are lexed into a bounded AST and evaluated numerically.
-
-## Project layout
+## Structure
 
 ```text
-cmd/server/       HTTP API, static server and SSE
-internal/game/    parser, game state, trajectories, bots and rooms
-web/              HTML, CSS and Canvas frontend (no build step)
-docs/             screenshots
+cmd/server/       HTTP API and SSE server
+internal/game/    game state, safe parser, trajectories, collisions and bots
+web/              responsive HTML/CSS/Canvas client, no build step
+docs/             browser screenshots
 ```
 
 ## Credits and license
 
-Original Graphwar by Lucas Catabriga Rocha and contributors. This is an independent web remake inspired by its gameplay and documentation; no original Java assets are used.
+Original Graphwar by Lucas Catabriga Rocha and contributors. This independent remake follows its classic function mode and visual language; no original Java assets are used.
 
 Licensed under **GNU GPL v3**, matching the original project. See [LICENSE](LICENSE).

@@ -17,9 +17,8 @@ type server struct {
 	static http.Handler
 }
 type createRequest struct {
-	Name    string    `json:"name"`
-	Mode    game.Mode `json:"mode"`
-	Private bool      `json:"private"`
+	Name    string `json:"name"`
+	Private bool   `json:"private"`
 }
 type playerRequest struct {
 	PlayerID string `json:"player_id"`
@@ -28,9 +27,8 @@ type joinRequest struct {
 	Name string `json:"name"`
 }
 type fireRequest struct {
-	PlayerID   string  `json:"player_id"`
-	Expression string  `json:"expression"`
-	Angle      float64 `json:"angle"`
+	PlayerID   string `json:"player_id"`
+	Expression string `json:"expression"`
 }
 
 func writeJSON(w http.ResponseWriter, status int, value any) {
@@ -79,10 +77,7 @@ func (s *server) handleAPI(w http.ResponseWriter, r *http.Request) {
 			writeError(w, err)
 			return
 		}
-		if req.Mode == "" {
-			req.Mode = game.ModeFunction
-		}
-		g, pid, err := s.hub.Create(req.Name, req.Mode, req.Private)
+		g, pid, err := s.hub.Create(req.Name, req.Private)
 		if err != nil {
 			writeError(w, err)
 			return
@@ -163,7 +158,7 @@ func (s *server) handleAPI(w http.ResponseWriter, r *http.Request) {
 			writeError(w, err)
 			return
 		}
-		points, err := g.Preview(req.PlayerID, req.Expression, req.Angle)
+		points, err := g.Preview(req.PlayerID, req.Expression)
 		if err != nil {
 			writeError(w, err)
 			return
@@ -175,7 +170,7 @@ func (s *server) handleAPI(w http.ResponseWriter, r *http.Request) {
 			writeError(w, err)
 			return
 		}
-		if err := g.Fire(req.PlayerID, req.Expression, req.Angle); err != nil {
+		if err := g.Fire(req.PlayerID, req.Expression); err != nil {
 			writeError(w, err)
 			return
 		}

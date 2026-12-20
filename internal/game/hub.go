@@ -60,7 +60,7 @@ func NewHub() *Hub {
 	return h
 }
 
-func (h *Hub) Create(name string, mode Mode, private bool) (*Game, string, error) {
+func (h *Hub) Create(name string, private bool) (*Game, string, error) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	code := newCode()
@@ -68,7 +68,7 @@ func (h *Hub) Create(name string, mode Mode, private bool) (*Game, string, error
 		code = newCode()
 	}
 	id := newID("g")
-	g, pid, err := newGame(id, code, name, mode, private, h)
+	g, pid, err := newGame(id, code, name, private, h)
 	if err != nil {
 		return nil, "", err
 	}
