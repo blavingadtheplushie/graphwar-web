@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e7">
+  <meta name="description" content="GRAPH/WAR — turn-based mathematical artillery. Plot a function, bend the trajectory, destroy the other team.">
+  <title>GRAPH/WAR — Mathematical Artillery</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="paper-noise" aria-hidden="true"></div>
+  <section class="screen landing-screen" id="landing-screen" aria-label="Graph War home">
+    <header class="landing-nav shell">
+      <a class="brand" href="/" aria-label="Graph War home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-word">GRAPH<span>/</span>WAR</span>
+        <span class="brand-descriptor">MATHEMATICAL<br>ARTILLERY</span>
+      </a>
+      <div class="nav-actions">
+        <span class="system-status" id="system-status"><span class="status-dot"></span> CHECKING SYSTEMS</span>
+        <button class="icon-button sound-toggle" type="button" aria-label="Toggle sound" aria-pressed="true" title="Toggle sound"><svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5-1.5a6 6 0 0 1 0 9M19 5a10 10 0 0 1 0 14"/></svg><svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12 1 5 5m0-5-5 5"/></svg></button>
+        <button class="text-button" type="button" data-open-help>FIELD MANUAL <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+    <main class="shell landing-main">
+      <div class="hero-grid">
+        <section class="hero-copy" aria-labelledby="hero-title">
+          <div class="eyebrow"><span class="eyebrow-index">01</span> TRAJECTORY IS A WEAPON</div>
+          <h1 id="hero-title">OUTTHINK.<br><span>OUTCURVE.</span></h1>
+          <p class="hero-lede">Artillery for the mathematically dangerous. Write a function. Bend the sky. Erase the other team.</p>
+          <div class="hero-plot" aria-hidden="true">
+            <svg viewBox="0 0 720 210" preserveAspectRatio="none">
+              <defs><pattern id="landing-grid" width="36" height="35" patternUnits="userSpaceOnUse"><path d="M36 0H0V35" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs>
+              <rect width="720" height="210" fill="url(#landing-grid)" class="plot-grid"/>
+              <path class="plot-axis" d="M0 174H720M72 0V210"/>
+              <path class="plot-ghost" d="M72 174C160 174 158 32 260 32S372 174 452 174 548 70 650 70"/>
+              <path class="plot-line" d="M72 174C160 174 158 32 260 32S372 174 452 174 548 70 650 70"/>
+              <circle class="plot-origin" cx="72" cy="174" r="7"/><circle class="plot-impact" cx="650" cy="70" r="12"/><circle class="plot-impact-core" cx="650" cy="70" r="4"/>
+            </svg>
+            <div class="plot-formula">y = sin(x / 4) × 3</div>
+            <div class="plot-caption"><span>LIVE TRAJECTORY</span><span>Δ CALCULATED</span></div>
+          </div>
+          <div class="hero-tags" aria-label="Game features"><span>TURN-BASED</span><span>DESTRUCTIBLE TERRAIN</span><span>LIVE MULTIPLAYER</span></div>
+        </section>
+        <section class="deploy-card" aria-labelledby="deploy-title">
+          <div class="card-registration" aria-hidden="true"><span>+</span><span>+</span></div>
+          <div class="deploy-heading"><div><div class="eyebrow">DEPLOYMENT DESK</div><h2 id="deploy-title">ENTER THE ARENA</h2></div><span class="edition">GW—01</span></div>
+          <form id="deploy-form" novalidate>
+            <label class="field-label" for="player-name">YOUR CALLSIGN</label>
+            <div class="name-field"><span aria-hidden="true">@</span><input id="player-name" name="name" type="text" maxlength="18" autocomplete="nickname" placeholder="e.g. parabola" required><span class="input-count" id="name-count">0/18</span></div>
+            <fieldset class="mode-fieldset"><legend class="field-label">CHOOSE YOUR MATHEMATICS</legend>
+              <div class="mode-selector" id="mode-selector">
+                <label class="mode-option selected"><input type="radio" name="mode" value="function" checked><span class="mode-number">01</span><span class="mode-copy"><strong>FUNCTION</strong><small>Classic curves. Pure instinct.</small></span><span class="mode-check" aria-hidden="true">✓</span></label>
+                <label class="mode-option"><input type="radio" name="mode" value="ode1"><span class="mode-number">02</span><span class="mode-copy"><strong>FIRST-ORDER ODE</strong><small>Steer with slope. y is live.</small></span><span class="mode-check" aria-hidden="true">✓</span></label>
+                <label class="mode-option"><input type="radio" name="mode" value="ode2"><span class="mode-number">03</span><span class="mode-copy"><strong>SECOND-ORDER ODE</strong><small>Angle, velocity, chaos.</small></span><span class="mode-check" aria-hidden="true">✓</span></label>
+              </div>
+            </fieldset>
+            <button class="primary-button quick-button" id="quick-match" type="submit"><span><strong>QUICK MATCH</strong><small>YOU + 3 BOTS · INSTANT</small></span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            <button class="secondary-button" id="create-private" type="button"><span>CREATE PRIVATE ROOM</span><span aria-hidden="true">＋</span></button>
+            <div class="join-divider"><span>OR JOIN A ROOM</span></div>
+            <div class="join-row"><label class="sr-only" for="join-code">Room code</label><input id="join-code" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ROOM CODE"><button id="join-room" type="button">JOIN <span aria-hidden="true">→</span></button></div>
+            <p class="form-error" id="landing-error" role="alert" hidden></p>
+          </form>
+          <div class="deploy-foot"><span>NO DOWNLOAD</span><span>NO ACCOUNT</span><span>JUST MATH</span></div>
+        </section>
+      </div>
+      <section class="how-it-works" aria-label="How to play">
+        <article><span class="step-number">01 / WRITE</span><h3>MAKE A CURVE</h3><p>Use <code>x</code> to shape a shot. ODE modes add <code>y</code> and velocity <code>v</code>.</p></article>
+        <article><span class="step-number">02 / PREVIEW</span><h3>READ THE ARC</h3><p>Test the trajectory, watch the terrain, and adjust before committing.</p></article>
+        <article><span class="step-number">03 / FIRE</span><h3>CHANGE THE MAP</h3><p>Hit the opposing squad. Every impact leaves a permanent crater.</p></article>
+        <div class="how-stamp" aria-hidden="true"><span>8</span><small>ARMS<br>ZERO<br>MERCY</small></div>
+      </section>
+    </main>
+    <footer class="landing-footer shell"><span>GRAPH/WAR © 2026</span><span>A SMALL GAME ABOUT BIG DERIVATIVES</span><span>50 × 15 FIELD UNITS</span></footer>
+  </section>
+  <section class="screen game-screen" id="game-screen" aria-label="Graph War match" hidden>
+    <header class="game-header">
+      <a class="brand compact-brand" href="/" id="brand-home" aria-label="Leave match and return home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-word">GRAPH<span>/</span>WAR</span><span class="brand-descriptor">MATHEMATICAL<br>ARTILLERY</span></a>
+      <div class="match-meta"><div class="meta-block"><span>ROUND</span><strong id="round-number">01</strong></div><div class="meta-block mode-meta"><span>MODE</span><strong id="game-mode">FUNCTION</strong></div></div>
+      <div class="game-header-actions">
+        <button class="room-code-button" id="room-code-button" type="button" title="Copy invite link"><span>ROOM</span><strong id="room-code">------</strong><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="1"/><path d="M16 8V5H5v11h3"/></svg></button>
+        <button class="icon-button sound-toggle" type="button" aria-label="Toggle sound" aria-pressed="true" title="Toggle sound"><svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5-1.5a6 6 0 0 1 0 9M19 5a10 10 0 0 1 0 14"/></svg><svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12 1 5 5m0-5-5 5"/></svg></button>
+        <button class="icon-button" type="button" data-open-help aria-label="Open field manual" title="Field manual"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.1 2.2c-.9.4-.9 1-.9 1.8M12 17h.01"/></svg></button>
+        <button class="leave-button" id="leave-game" type="button">LEAVE</button>
+      </div>
+    </header>
+    <main class="game-layout">
+      <div class="arena-column">
+        <section class="arena-heading" aria-live="polite"><div><div class="eyebrow" id="turn-kicker">LIVE FIRE EXERCISE</div><h1 id="turn-title">Reading the field…</h1></div><div class="turn-clock" id="turn-clock"><span>TURN CLOCK</span><strong id="turn-timer">—</strong></div></section>
+        <section class="canvas-frame" id="canvas-frame" aria-label="Battlefield">
+          <canvas id="game-canvas" role="img" aria-label="Graph War battlefield with terrain, soldiers and trajectories">Your browser needs Canvas to display the battlefield.</canvas>
+          <div class="canvas-topline"><span class="connection-pill" id="connection-pill"><i></i><span>CONNECTING</span></span><div class="team-legend"><span><i class="coral-dot"></i>CORAL</span><span><i class="cyan-dot"></i>CYAN</span></div></div>
+          <div class="coordinate-readout" id="coordinate-readout">x +00.0&nbsp;&nbsp;y +00.0</div>
+          <div class="canvas-corner canvas-corner-tl" aria-hidden="true"></div><div class="canvas-corner canvas-corner-tr" aria-hidden="true"></div><div class="canvas-corner canvas-corner-bl" aria-hidden="true"></div><div class="canvas-corner canvas-corner-br" aria-hidden="true"></div>
+        </section>
+        <div class="arena-caption"><span><i class="live-square"></i> DESTRUCTIBLE FIELD / X −25…25 / Y −15…15</span><span id="last-shot-label">NO SHOTS FIRED</span></div>
+        <section class="fire-console" aria-labelledby="console-title">
+          <div class="console-heading"><div><span class="console-index">⌁</span><h2 id="console-title">FIRE CONTROL</h2><span class="console-status" id="console-status">AWAITING TURN</span></div><span class="console-shortcut">ENTER TO FIRE</span></div>
+          <form id="fire-form" novalidate>
+            <div class="equation-row">
+              <div class="equation-field"><span class="equation-prefix" id="equation-prefix">y =</span><label class="sr-only" for="equation-input">Equation</label><input id="equation-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="sin(x/4)*3" placeholder="sin(x/4)*3"><span class="equation-caret" aria-hidden="true"></span></div>
+              <div class="angle-field" id="angle-field" hidden><label for="angle-input">ANGLE <span>DEG</span></label><div><input id="angle-input" type="number" min="-89" max="89" step="1" value="35"><span>°</span></div></div>
+              <button class="preview-button" id="preview-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c4 0 4-10 8-10s4 10 10 10"/><path d="M3 21h18M3 3v18"/></svg><span>PREVIEW</span></button>
+              <button class="fire-button" id="fire-button" type="submit"><span>FIRE</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M8 5h11v11"/></svg></button>
+            </div>
+            <div class="quick-functions" aria-label="Quick functions"><span>QUICK LOAD</span><button type="button" data-expression="sin(x/4)*3">SINE ARC</button><button type="button" data-expression="x/3">LINEAR</button><button type="button" data-expression="sqrt(abs(x))*2">ROOT</button><button type="button" data-expression="cos(x/5)*4">COSINE</button><button type="button" data-expression="-(x^2)/40+8">PARABOLA</button></div>
+            <p class="console-error" id="console-error" role="alert" hidden></p>
+          </form>
+        </section>
+      </div>
+      <aside class="game-sidebar" aria-label="Match information">
+        <section class="sidebar-section turn-section"><div class="sidebar-heading"><h2>TURN ORDER</h2><span id="player-count">0 PLAYERS</span></div><div class="turn-order" id="turn-order"></div></section>
+        <section class="sidebar-section feed-section"><div class="sidebar-heading"><h2>FIELD REPORT</h2><span class="feed-live"><i></i> LIVE</span></div><ol class="event-feed" id="event-feed" aria-live="polite"><li class="empty-feed">Waiting for first contact…</li></ol></section>
+        <section class="sidebar-section field-notes"><div class="sidebar-heading"><h2>FIELD NOTES</h2><span>№ 001</span></div><p id="field-note">The shot starts at your active soldier. Coral fires right; cyan fires left.</p><div class="field-note-equation" id="field-note-equation">f(x) → trajectory</div></section>
+        <div class="sidebar-actions"><button id="add-bots" type="button" hidden>ADD BOT <span>＋</span></button><button class="start-button" id="start-game" type="button" hidden>START MATCH <span>→</span></button><button class="restart-button" id="restart-game" type="button" hidden>PLAY AGAIN <span>↻</span></button></div>
+      </aside>
+    </main>
+  </section>
+  <div class="modal-backdrop" id="help-modal" hidden>
+    <section class="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title" tabindex="-1">
+      <div class="modal-top"><span class="eyebrow">GRAPH/WAR / DOCUMENT 01</span><button class="modal-close" type="button" data-close-help aria-label="Close field manual">×</button></div>
+      <h2 id="help-title">THE FIELD<br><span>MANUAL.</span></h2>
+      <p class="help-intro">Two squads. One mathematical battlefield. Remove every opposing soldier to win.</p>
+      <div class="help-grid">
+        <article><span>01</span><h3>WRITE YOUR SHOT</h3><p>On your turn, enter an expression without <code>y=</code>. Press <strong>Preview</strong> to inspect the path, then <strong>Fire</strong> to commit.</p></article>
+        <article><span>02</span><h3>KNOW YOUR MODE</h3><p><strong>Function</strong> plots y against x. <strong>First-order ODE</strong> uses x and y. <strong>Second-order ODE</strong> adds velocity v and a launch angle.</p></article>
+        <article><span>03</span><h3>USE THE FIELD</h3><p>Terrain blocks shots and impacts carve permanent craters. Coral fires right, cyan fires left. Watch the active soldier marker.</p></article>
+        <article><span>04</span><h3>BUILD YOUR ARSENAL</h3><p>Use <code>+ − * / ^</code>, parentheses, <code>sin cos tan sqrt abs ln log exp floor ceil asin acos atan min max</code>, and constants <code>pi</code>, <code>e</code>.</p></article>
+      </div>
+      <div class="help-footer"><span>ENTER — FIRE &nbsp; / &nbsp; ESC — CLOSE</span><button class="primary-button" type="button" data-close-help>UNDERSTOOD <span>↗</span></button></div>
+    </section>
+  </div>
+  <div class="winner-overlay" id="winner-overlay" hidden><section class="winner-card" role="dialog" aria-modal="true" aria-labelledby="winner-title"><div class="winner-burst" aria-hidden="true">✳</div><div class="eyebrow">MATCH COMPLETE / FINAL REPORT</div><h2 id="winner-title">CORAL<br>PREVAILS.</h2><p id="winner-summary">The field belongs to you.</p><button class="primary-button" id="winner-restart" type="button">RUN IT BACK <span>↻</span></button><button class="text-button" id="winner-home" type="button">RETURN TO BASE</button></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
