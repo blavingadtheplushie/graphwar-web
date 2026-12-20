@@ -13,7 +13,7 @@ const (
 	MinX, MaxX    = -25.0, 25.0
 	MinY, MaxY    = -14.61, 14.61
 	TurnDuration  = 60 * time.Second
-	SoldierRadius = 0.455
+	SoldierRadius = 0.75
 )
 
 type Point struct {
