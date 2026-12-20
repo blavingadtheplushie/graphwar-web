@@ -21,7 +21,7 @@ async function create(privateGame){try{const d=await api("/games",{method:"POST"
 function payload(){return{player_id:app.playerId,expression:cleanExpression(ui.equation.value)}}
 async function fire(e){e?.preventDefault();if(!myTurn())return;ui.fire.disabled=true;try{const d=await api(`/games/${encodeURIComponent(app.gameId)}/fire`,{method:"POST",body:JSON.stringify(payload())});applyState(d.state)}catch(e){toast(e.message);renderUI()}}
 function resize(){const r=ui.board.getBoundingClientRect();app.width=r.width;app.height=r.height;app.dpr=Math.min(devicePixelRatio||1,2);ui.canvas.width=Math.round(r.width*app.dpr);ui.canvas.height=Math.round(r.height*app.dpr)}
-function scale(cam){return Math.min(app.width/38,app.height/22)*cam.zoom}
+function scale(cam){return Math.min(app.width/26,app.height/14)*cam.zoom}
 function camera(now){const shot=app.localShot;let zoom=1,cx=0,cy=0;if(shot&&shot.hits?.length){const elapsed=now-shot.receivedAt,hit=shot.hit_at_ms;if(elapsed>hit-250){const t=Math.max(0,Math.min(1,(elapsed-hit+250)/450)),ease=t*t*(3-2*t);zoom=1+1.65*ease;cx=shot.hit_point[0]*ease;cy=shot.hit_point[1]*ease}}return{zoom,cx,cy}}
 function project(x,y,cam){const k=scale(cam);return[app.width/2+(x-cam.cx)*k,app.height/2-(y-cam.cy)*k]}
 function line(points,color,width,dash=[],cam,alpha=1){if(!points?.length)return;ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.globalAlpha=alpha;ctx.beginPath();let drawing=false;for(const pt of points){if(!Array.isArray(pt)||!Number.isFinite(+pt[0])||!Number.isFinite(+pt[1])){drawing=false;continue}const p=project(+pt[0],+pt[1],cam);if(!drawing){ctx.moveTo(...p);drawing=true}else ctx.lineTo(...p)}ctx.stroke();ctx.restore()}
