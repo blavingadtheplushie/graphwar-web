@@ -103,7 +103,8 @@ func (g *Game) Fire(playerID, expression string) error {
 	}
 	duration := int(math.Max(700, math.Min(4500, float64(len(tr.Points))*2.2)))
 	now := time.Now()
-	shot := &Shot{PlayerID: playerID, Expression: strings.TrimSpace(expression), Points: tr.Points, Hits: tr.Hits, Impact: tr.Impact, StartedUnixMS: now.UnixMilli(), DurationMS: duration, HitIndex: tr.HitIndex}
+	shooter.Formula = strings.TrimSpace(expression)
+	shot := &Shot{PlayerID: playerID, Expression: shooter.Formula, Points: tr.Points, Hits: tr.Hits, Impact: tr.Impact, StartedUnixMS: now.UnixMilli(), DurationMS: duration, HitIndex: tr.HitIndex}
 	if len(tr.Hits) > 0 {
 		shot.HitPoint = tr.HitPoint
 		shot.HitAtMS = int(float64(duration) * float64(tr.HitIndex) / float64(max(1, len(tr.Points)-1)))

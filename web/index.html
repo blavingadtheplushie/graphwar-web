@@ -3,33 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f3ed">
+  <meta name="theme-color" content="#151719">
   <meta name="description" content="Graphwar — mathematical artillery in your browser.">
-  <title>GRAPHWAR</title>
+  <title>Graphwar</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <section class="home" id="home">
-    <header class="home-header"><a class="wordmark" href="/">GRAPH<span>WAR</span></a><span>MATHEMATICAL ARTILLERY</span></header>
-    <main class="home-main">
-      <div class="home-copy"><p class="eyebrow">THE CLASSIC, REBUILT FOR THE WEB</p><h1>YOUR FUNCTION.<br>YOUR WEAPON.</h1><p>Write a curve. Hit the other team.<br>One touch is all it takes.</p><div class="home-form"><label for="name">YOUR NAME</label><input id="name" maxlength="20" autocomplete="nickname" placeholder="Player"><button class="primary" id="quick-play">PLAY NOW <span>↗</span></button><button class="secondary" id="private-game">CREATE A PRIVATE GAME</button></div></div>
-      <div class="home-graph" aria-hidden="true"><svg viewBox="0 0 600 440"><defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#d8d9d2" stroke-width="1"/></pattern></defs><rect width="600" height="440" fill="url(#grid)"/><path d="M0 220H600M300 0V440" stroke="#777b73"/><path d="M20 330C130 330 100 50 230 120S340 420 580 80" fill="none" stroke="#ef5548" stroke-width="4"/><circle cx="230" cy="120" r="8" fill="#ef5548"/><circle cx="470" cy="210" r="8" fill="#20b8c7"/><text x="310" y="20">y</text><text x="570" y="240">x</text></svg></div>
-    </main>
-    <footer class="home-footer"><span>y = f(x) · TWO TEAMS · ONE SHOT PER TURN</span><form id="join-form"><input id="room-code" maxlength="6" placeholder="ROOM CODE" aria-label="Room code"><button type="submit">JOIN ↗</button></form></footer>
+    <main><p>GRAPHWAR</p><h1>y = f(x)</h1><input id="name" maxlength="20" autocomplete="nickname" placeholder="Your name"><button id="quick-play">PLAY</button><button id="private-game">PRIVATE GAME</button><form id="join-form"><input id="room-code" maxlength="6" placeholder="ROOM CODE" aria-label="Room code"><button type="submit">JOIN</button></form></main>
   </section>
 
   <section class="game" id="game" hidden>
-    <header class="game-header"><a class="wordmark" href="/">GRAPH<span>WAR</span></a><div class="turn-title"><span class="turn-dot"></span><strong id="turn-title">YOUR TURN</strong><span id="round">ROUND 1</span></div><div class="header-right"><span id="timer">60</span><button id="room" title="Copy room code">ROOM <b id="room-value">—</b></button><button id="sound" title="Toggle sound" aria-label="Toggle sound">♪</button><a href="/" class="leave">LEAVE</a></div></header>
     <main class="game-main">
       <div class="board-wrap">
-        <div class="board" id="board"><canvas id="canvas" aria-label="Graphwar battlefield"></canvas><div class="axis-label axis-y">y</div><div class="axis-label axis-x">x</div><div class="hit-label" id="hit-label" hidden>DIRECT HIT</div><div class="board-status" id="board-status">CLASSIC FUNCTION</div></div>
-        <form class="fire-bar" id="fire-form"><label for="equation">y =</label><input id="equation" value="sin(x/4)*3" maxlength="180" autocomplete="off" spellcheck="false" aria-label="Function of x"><button type="button" id="preview">PREVIEW</button><button class="fire" id="fire" type="submit">FIRE <span>↗</span></button></form>
-        <div class="under-board"><span id="hint">Your curve starts at the marked soldier. One touch eliminates.</span><span id="connection">● CONNECTED</span></div>
+        <div class="board" id="board"><canvas id="canvas" aria-label="Graphwar battlefield"></canvas><div class="hit-label" id="hit-label" hidden>HIT</div></div>
+        <form class="fire-bar" id="fire-form"><label for="equation">y =</label><input id="equation" maxlength="180" autocomplete="off" spellcheck="false" aria-label="Function of x"><button class="fire" id="fire" type="submit">FIRE ↗</button></form>
+        <div class="status"><span id="turn-title">YOUR TURN</span><span id="connection">CONNECTED</span></div>
       </div>
-      <aside class="players"><div class="players-heading">PLAYERS <span id="player-count">4</span></div><div id="player-list"></div><div class="legend"><span><i class="red"></i> LEFT TEAM</span><span><i class="blue"></i> RIGHT TEAM</span></div><div class="lobby-controls" id="lobby-controls" hidden><button id="add-bot">+ ADD BOT</button><button class="primary" id="start">START GAME ↗</button></div><div class="last-event" id="last-event"></div></aside>
+      <aside class="history"><div class="history-title">HISTORY</div><div id="history-list"></div><div class="lobby-controls" id="lobby-controls" hidden><button id="add-bot">+ BOT</button><button id="start">START ↗</button></div><button id="room" title="Copy room code">ROOM <b id="room-value">—</b></button></aside>
     </main>
   </section>
-  <div class="winner" id="winner" hidden><div><p>GAME OVER</p><h2 id="winner-title">LEFT TEAM WINS</h2><button class="primary" id="restart">PLAY AGAIN ↻</button><a href="/">BACK TO MENU</a></div></div>
+  <div class="winner" id="winner" hidden><div><p>GAME OVER</p><h2 id="winner-title">LEFT TEAM WINS</h2><button id="restart">PLAY AGAIN ↻</button><a href="/">MENU</a></div></div>
   <div class="toast" id="toast" role="status" hidden></div>
   <script src="/app.js" defer></script>
 </body>

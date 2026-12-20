@@ -41,6 +41,7 @@ type Soldier struct {
 	X        float64 `json:"x"`
 	Y        float64 `json:"y"`
 	Alive    bool    `json:"alive"`
+	Formula  string  `json:"formula"`
 }
 type Turn struct {
 	PlayerID       string `json:"player_id"`
@@ -180,7 +181,7 @@ func (g *Game) spawnSoldiersLocked() {
 					break
 				}
 			}
-			g.state.Soldiers = append(g.state.Soldiers, &Soldier{ID: fmt.Sprintf("s-%d-%d", pi, s), PlayerID: p.ID, Team: p.Team, X: x, Y: y, Alive: true})
+			g.state.Soldiers = append(g.state.Soldiers, &Soldier{ID: fmt.Sprintf("s-%d-%d", pi, s), PlayerID: p.ID, Team: p.Team, X: x, Y: y, Alive: true, Formula: "sin(x/4)*3"})
 		}
 	}
 }
